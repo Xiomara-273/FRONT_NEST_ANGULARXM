@@ -11,9 +11,6 @@ import { Auth } from './services/auth.service';
 
 @NgModule({
 
-  providers:[
-    Auth
-  ],
   declarations: [
     
     LoginComponent,

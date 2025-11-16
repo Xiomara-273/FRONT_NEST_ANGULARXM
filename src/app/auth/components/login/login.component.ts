@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { subscribe } from 'diagnostics_channel';
 import { Auth } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,26 +13,23 @@ import { Auth } from '../../services/auth.service';
 export class LoginComponent {
 
   private authService=inject(Auth)
+  private router = inject(Router)
 
   loginForm=new FormGroup({
     email:new FormControl("", [Validators.email, Validators.required]),
     password: new FormControl("", Validators.required)
   })
 
- funIngresar(){
-  const formValue = this.loginForm.value;
-
-  const loginPayload = {email: formValue.email, password: formValue.password 
-  };
-  
-  this.authService.loginConNest(loginPayload).subscribe(
-    (res)=>{
-      console.log(res);
-    },
-    (error)=>{
-      console.log(error);
+  funIngresar(){
+    this.authService.loginConNest(this.loginForm.value).subscribe(
+      (res)=>{
+        console.log(res)
+        this.router.navigate(["/admin"])
+      },
+      (error)=>{
+        console.log(error)
+      }
+    )
     //alert("Ingresando...")
-    }
-  )
   }
 }

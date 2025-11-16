@@ -10,11 +10,8 @@ export class Auth {
 
   private baseUrl=environment.urlServidor
 
-  private http=inject(HttpClient)
+  constructor(private http: HttpClient) {}
 
-//constructor(private http: HttpClient) {}
-
-constructor(){}
 loginConNest(credenciales: any){
   return this.http.post<any>(`${this.baseUrl}/auth/login`,credenciales);
 }
